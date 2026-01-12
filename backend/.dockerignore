@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# Git
+.git/
+.gitignore
+
+# Editor junk
+.vscode/
+.cursor/
+.idea/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Node (future frontend)
+node_modules/
+
+# Env files (optional, safer)
+.env
