@@ -22,21 +22,38 @@ from app.pdf_rag import embed_and_store
 RATE_LIMIT_PER_MIN = 10          # max requests per minute
 DAILY_QUERY_LIMIT = 100          # max queries per day
 
-REDIS_HOST = os.getenv("REDIS_HOST", "redis")
-REDIS_PORT = int(os.getenv("REDIS_PORT", "6379"))
 
 
 # -------------------------
-# Redis client
+# Redis client or fallback
 # -------------------------
+REDIS_HOST = os.getenv("REDIS_HOST")
+REDIS_PORT = int(os.getenv("REDIS_PORT", 6379)) if os.getenv("REDIS_PORT") else None
 
-redis_client = redis.Redis(
-    host=REDIS_HOST,
-    port=REDIS_PORT,
-    decode_responses=True,
-    socket_connect_timeout=5,
-    socket_timeout=5
-)
+if REDIS_HOST and REDIS_PORT:
+    import redis
+    redis_client = redis.Redis(
+        host=REDIS_HOST,
+        port=REDIS_PORT,
+        decode_responses=True,
+        socket_connect_timeout=5,
+        socket_timeout=5
+    )
+    print("Using Redis for rate limiting")
+else:
+    # fallback in-memory cache
+    print("Redis not found, using in-memory cache for rate limiting")
+    class InMemoryRedis:
+        def __init__(self):
+            self.store = {}
+        def incr(self, key):
+            self.store[key] = self.store.get(key, 0) + 1
+            return self.store[key]
+        def expire(self, key, seconds):
+            # do nothing, memory cache is temporary
+            pass
+    redis_client = InMemoryRedis()
+
 
 
 # -------------------------
@@ -55,10 +72,7 @@ app = FastAPI(title="Multi-Agent RAG")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-    ],
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
