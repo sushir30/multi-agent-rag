@@ -1,3 +1,14 @@
+---
+title: Multi-Agent RAG
+emoji: 🤖
+colorFrom: blue
+colorTo: green
+sdk: fastapi
+sdk_version: "0.104.2"
+app_file: backend/Dockerfile
+pinned: false
+---
+
 # 📄 Multi-Agent RAG – Chat with Your PDF
 
 A full-stack **Retrieval-Augmented Generation (RAG)** application that allows users to upload a PDF, ask natural-language questions, and receive grounded answers with **page-level citations** that link back to the source document.
