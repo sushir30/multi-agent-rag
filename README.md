@@ -1,13 +1,12 @@
 ---
 title: Multi-Agent RAG
 emoji: 🤖
-colorFrom: blue
-colorTo: green
-sdk: fastapi
-sdk_version: "0.104.2"
-app_file: backend/Dockerfile
+colorFrom: indigo
+colorTo: purple
+sdk: docker
 pinned: false
 ---
+
 
 # 📄 Multi-Agent RAG – Chat with Your PDF
 
