@@ -1,0 +1,29 @@
+# ---- web ----
+fastapi
+uvicorn
+python-dotenv
+python-multipart
+sse-starlette
+
+# ---- vector db ----
+pinecone
+
+# ---- ML stack ----
+
+
+
+huggingface_hub>=0.26.0
+
+# ---- Agentic ----
+langgraph>=0.0.45
+langchain-core>=0.1.30
+
+
+# ---- utils ----
+pytesseract
+pdf2image
+Pillow
+redis>=5.0.0
+
+
+pytest
