@@ -35,7 +35,9 @@ COPY app ./app
 # Expose port
 # -------------------------
 #EXPOSE 8000
-
+# -------------------------
+# Copy frontend build
+COPY frontend_build ./frontend_build
 # -------------------------
 # Run FastAPI
 # -------------------------

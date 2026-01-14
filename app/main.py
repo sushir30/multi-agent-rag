@@ -14,6 +14,9 @@ from app.langgraph_orchestrator import run_pipeline
 from app.memory.conversation_memory import ConversationMemory
 from app.schemas.chat import ChatRequest, ChatResponse
 from app.pdf_rag import embed_and_store
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+
 
 # -------------------------
 # Config
@@ -210,5 +213,10 @@ async def get_pdf(session_id: str, filename: str):
     if not os.path.exists(file_path):
         return JSONResponse(status_code=404, content={"error": "PDF not found"})
     return FileResponse(file_path, media_type="application/pdf", filename=filename)
+
+    
+frontend_path = os.path.abspath("../frontend_build")
+if os.path.exists(frontend_path):
+    app.mount("/", StaticFiles(directory=frontend_path, html=True), name="frontend")
 
 app.mount("/uploads", StaticFiles(directory=UPLOAD_DIR), name="uploads")

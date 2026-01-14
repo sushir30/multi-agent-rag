@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:8000";
+const API_BASE = "https://sushir03-multi-agent-rag.hf.space";
 
 export async function uploadPdf(file, sessionId) {
   const formData = new FormData();
