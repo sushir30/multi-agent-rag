@@ -11,7 +11,9 @@ export default function PdfUploader({ sessionId, onUploaded, onError }) {
     setLoading(true);
     try {
       const res = await uploadPdf(file, sessionId);
-      onUploaded(`http://localhost:8000${res.pdf_url}`);
+
+      const baseUrl = import.meta.env.VITE_API_BASE_URL;
+      onUploaded(`${baseUrl}${res.pdf_url}`);
     } catch (err) {
       console.error(err);
       onError?.();
